@@ -55,10 +55,13 @@ ragg::agg_png(file.path(RES, "figs", "climate_smoothing.png"), width = 16, heigh
 par(mfrow = c(5, 1), mar = c(2.2, 4.5, 0.6, 1), oma = c(2, 0, 0, 0), bty = "l", cex = 0.75)
 p <- subset(out, year >= 1977 & year <= 2019)
 for (v in ENV) {
-  plot(p$year, p[[paste0(v, "_raw")]], type = "b", pch = 19, cex = 0.6, col = "grey40", xlab = "", ylab = lab[[v]])
-  lines(p$year, p[[v]], lwd = 2.5, col = "red")
-  if (v == ENV[1]) legend("topleft", c("Annual value", "Cubic smoothing spline"), col = c("grey40", "red"),
-                          lwd = c(1, 2.5), pch = c(19, NA), bty = "n", cex = 0.9)
+  y <- p[[paste0(v, "_raw")]]
+  plot(p$year, y, type = "b", pch = 19, cex = 0.6, col = "grey40", xlab = "", ylab = lab[[v]],
+       ylim = c(min(y), max(y) + 0.22 * diff(range(y))))            # room above for the letter and the key
+  lines(p$year, p[[v]], lwd = 2.5, col = "#C0392B")
+  u <- par("usr"); text(u[1] + 0.012 * (u[2] - u[1]), u[4] - 0.10 * (u[4] - u[3]), paste0(letters[match(v, ENV)], ")"), adj = 0, cex = 1.15)
+  if (v == ENV[1]) legend("topright", c("Annual value", "Cubic smoothing spline"), col = c("grey40", "#C0392B"),
+                          lwd = c(1, 2.5), pch = c(19, NA), bty = "n", cex = 0.9, horiz = TRUE)
 }
 mtext("Year", side = 1, outer = TRUE, line = 0.6, cex = 0.75)
 invisible(dev.off())
