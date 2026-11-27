@@ -1,0 +1,20 @@
+{
+  "title": "Data and code for: Climate Variability and Fishing Pressure Constrain Recovery in Collapsed Eastern South Pacific Demersal Stocks",
+  "description": "Data and code of the manuscript \"Climate Variability and Fishing Pressure Constrain Recovery in Collapsed Eastern South Pacific Demersal Stocks\" (Ecological Applications, EAP26-0281). Population-dynamics models (Verhulst-Royama reproductive curve with lateral and vertical exogenous effects) fitted to the stock-assessment biomass of southern blue whiting (Micromesistius australis), Patagonian grenadier (Macruronus magellanicus) and southern hake (Merluccius australis) off southern Chile. The repository holds the data, the R and Python code, the 153 candidate models of each stock and their selection, the simulations and the figures. The code is under the MIT License and the data and outputs produced by the authors under CC BY 4.0.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {"name": "Montero, José T.", "affiliation": "Pontificia Universidad Católica de Chile"},
+    {"name": "Wiff, Rodrigo", "affiliation": "Instituto Milenio en Socioecología Costera (SECOS)"},
+    {"name": "Durant, Joël Marcel", "affiliation": "University of Oslo"},
+    {"name": "Langangen, Øystein", "affiliation": "University of Oslo"},
+    {"name": "Ottersen, Geir", "affiliation": "University of Oslo; Institute of Marine Research"},
+    {"name": "Stenseth, Nils Chr.", "affiliation": "University of Oslo"},
+    {"name": "Riquelme, Carlos", "affiliation": "Pontificia Universidad Católica de Chile"},
+    {"name": "Flores, Andrés", "affiliation": "Innovations for Ocean Action Foundation"},
+    {"name": "Alonso-Población, Enrique", "affiliation": "Innovations for Ocean Action Foundation"},
+    {"name": "Lima, Mauricio", "affiliation": "Pontificia Universidad Católica de Chile"}
+  ],
+  "keywords": ["southern blue whiting", "Patagonian grenadier", "southern hake", "population dynamics", "fisheries", "Humboldt Current Ecosystem", "ENSO", "Southern Annular Mode", "precipitation", "stock collapse"]
+}
