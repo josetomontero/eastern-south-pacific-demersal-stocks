@@ -5,7 +5,8 @@
 # Right (d-f): observed against predicted biomass of the same model. Dashed line = 1:1.
 # The first year is the initial value given to the model and is not drawn in d-f.
 # The key is drawn once, in panel a. Every panel a-c carries the predictors of its model, with
-# 'M' the model without predictors.
+# 'M' the model without predictors. Rows: southern blue whiting (a, d), Patagonian grenadier (b, e)
+# and southern hake (c, f).
 if (!exists("PROJ")) source(file.path(rprojroot::find_root(rprojroot::has_file("R/config.R")), "R", "config.R"))
 source(file.path(PROJ, "R", "lib", "fig_theme.R"))
 
@@ -17,6 +18,9 @@ model_label <- function(code) {
 }
 letter <- function(l) annotate("text", x = -Inf, y = Inf, label = paste0(l, ")"), hjust = -0.7, vjust = 1.5, size = 3.4, fontface = "plain")   # inside, upper left
 XLIM <- c(1976, 2021.5)
+# The y-axis title is written once per column, in the centre panel (as in Figure 2). The other panels keep
+# the title in a transparent colour, so the three panels of a column have the same size.
+ylab_centre <- function(i) theme(axis.title.y = element_text(colour = if (i == 2) "black" else "transparent"))
 PT_IN <- 2.0; PT_STROKE <- 0.35                       # observed points: black with a thin white rim
 CI_ALPHA <- 0.30; PI_ALPHA <- 0.12                    # bands of the prediction
 fy <- function(lim, f) lim[1] + f * diff(lim)         # position as a fraction of the axis range
@@ -52,8 +56,8 @@ for (i in seq_along(STOCKS)) {
     annotate("text", x = XLIM[2] - 0.6, y = fy(ylim, 0.955), label = model_label(code), hjust = 1, vjust = 0.5, size = 2.6) +
     scale_x_continuous(breaks = seq(1980, 2020, 10)) +
     coord_cartesian(xlim = XLIM, ylim = ylim, expand = FALSE, clip = "off") +
-    labs(x = if (i == length(STOCKS)) "Year" else NULL, y = sprintf("%s\ntotal biomass (1000 t)", STOCKS[[code]]$name)) +
-    theme_pub()
+    labs(x = if (i == length(STOCKS)) "Year" else NULL, y = "Biomass (thousand tons)") +
+    theme_pub() + ylab_centre(i)
   if (i == 1) panels[[1]] <- panels[[1]] +
     leg_rows(ylim, list(k_obs, k_line, k_ci, k_pi), c("Observed", "Predicted", "95% CI (parameters)", "95% PI (+ process)"))
 
@@ -64,8 +68,8 @@ for (i in seq_along(STOCKS)) {
     geom_point(shape = 21, fill = PRED_COL, colour = "white", size = PT_IN, stroke = PT_STROKE, alpha = 0.85) +
     letter(letters[i + 3]) +
     coord_fixed(xlim = lim, ylim = lim, expand = FALSE) +
-    labs(x = if (i == length(STOCKS)) "Predicted biomass (1000 t)" else NULL, y = "Observed biomass (1000 t)") +
-    theme_pub()
+    labs(x = if (i == length(STOCKS)) "Predicted biomass (thousand tons)" else NULL, y = "Observed biomass (thousand tons)") +
+    theme_pub() + ylab_centre(i)
 }
 fig <- wrap_plots(panels, ncol = 2, widths = c(1.6, 1))
 save_fig(fig, "Fig_3", width_cm = 18, height_cm = 20)
