@@ -39,7 +39,7 @@ Figures are written as PNG at 600 dpi. The figure number is not printed inside t
 AICc in the model tables is `MuMIn::AICc`, where the residual variance counts as a parameter.
 
 Random numbers. Every step that draws random numbers sets its seed in the script
-(seed 1 inside `royama_models()` for the starting values of the fits, seed 6 inside `simula3()`,
+(seed 1 inside `royama_models()` for the starting values of the fits, seed 6 inside `simula3()` and in `R/11_Fig5_exploitation_rate.R`,
 `set.seed(1)` in `R/10_model_checks.R`).
 
 ## Steps and outputs
@@ -57,8 +57,9 @@ Random numbers. Every step that draws random numbers sets its seed in the script
 | 06 | `R/06_Fig3.R` | `results/figs/Fig_3.png` | Figure 3 |
 | 07 | `R/07_FigS_precipitation.R` | `results/figs/PPT_southern_Chile.png` | Figure of the appendix: cells and series of the precipitation |
 | 08 | `R/08_FigS_reproduction_curve.R` | `results/figs/Reproduction_curve_effects.png` | Figure of the appendix: vertical and lateral effects on the reproduction curve, with illustrative values |
-| 09 | `R/09_FigS_predictor_effects.R` | `results/figs/Predictor_effects.png`, `results/tables/predictor_effects_equilibria.txt` | Figure of the appendix: reproduction curve of the selected model of each stock with each environmental predictor at its lower and at its upper quartile, and the equilibria of those curves |
+| 09 | `R/09_Fig4_predictor_effects.R` | `results/figs/Fig_4.png`, `results/tables/predictor_effects_equilibria.txt` | Figure 4: reproduction curve of the selected model of each stock with each environmental predictor at its lower and upper quartile |
 | 10 | `R/10_model_checks.R` | `results/tables/model_checks.txt`, `implied_equilibrium.txt` | Checks of the selected model of each stock: precipitation against a linear trend, autocorrelation of the residuals and equilibrium biomass without fishing in each year |
+| 11 | `R/11_Fig5_exploitation_rate.R` | `results/figs/Fig_5.png`, `results/tables/exploitation_rate_no_change.txt`, `exploitation_rate_no_change_precipitation.txt` | Figure 5: observed exploitation rate and replacement exploitation rate, at which the biomass does not change (R = 0), by year and stock, and its value with the precipitation before 2010 and from 2010 on |
 | Python | `python/fig1_map.py` | `results/figs/Fig_1.png` | Figure 1 |
 
 `run_all.R` also writes the R version and the packages of the run to `results/sessionInfo.txt`.

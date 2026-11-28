@@ -1,11 +1,11 @@
-# Figure of the appendix: effect of each environmental predictor of the selected model on the
-# reproduction curve of its stock.
+# Figure 4: effect of each environmental predictor of the selected model on the reproduction
+# curve of its stock.
 # For every stock and every environmental predictor of its selected model: observed R_t against
 # total biomass (points) and the reproduction curve of the selected model with that predictor at
 # its lower quartile and at its upper quartile, the other predictors (including the exploitation
 # rate) held at their means. The equilibrium of each curve (R = 0) is marked when it lies within
 # the biomass observed in the stock. An equilibrium outside the observed biomass is not drawn.
-# Outputs: results/figs/Predictor_effects.png
+# Outputs: results/figs/Fig_4.png
 #          results/tables/predictor_effects_equilibria.txt
 if (!exists("PROJ")) source(file.path(rprojroot::find_root(rprojroot::has_file("R/config.R")), "R", "config.R"))
 source(file.path(PROJ, "R", "lib", "fig_theme.R"))
@@ -57,4 +57,4 @@ for (code in names(STOCKS)) {
 }
 tsv_write(do.call(rbind, eq), file.path(RES, "tables", "predictor_effects_equilibria.txt"))
 fig <- wrap_plots(panels, ncol = 2, guides = "collect") & theme(legend.position = "top")   # one key for all the panels
-save_fig(fig, "Predictor_effects", width_cm = 18, height_cm = 6.5 * ceiling(length(panels) / 2) + 0.8)
+save_fig(fig, "Fig_4", width_cm = 18, height_cm = 6.5 * ceiling(length(panels) / 2) + 0.8)
