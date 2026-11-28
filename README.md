@@ -52,7 +52,7 @@ Random numbers. Every step that draws random numbers sets its seed in the script
 | 03 | `R/03_fit_models.R` | `results/tables/candidate_models_SBW.csv`, `_PTG.csv`, `_SH.csv`, `candidate_models_selection.txt`, `selected_models.txt`, `results/models/fits_*.rds` | The 153 candidate models of each stock (the model tables of the appendix) and their selection, Table 1 |
 | 04 | `R/04_simulations.R` | `results/models/sim_SBW.txt`, `sim_PTG.txt`, `sim_SH.txt`, `results/tables/simulation_summary.txt` | Complete-trajectory simulations |
 | 05 | `R/05_Fig2.R` | `results/figs/Fig_2.png` | Figure 2. Its environmental panels show the annual values. The smoothed series are in `climate_smoothing.png` |
-| 06 | `R/06_Fig3.R` | `results/figs/Fig_3.png`, `Fig_3b.png` | Figure 3 (panels a-f) and the same figure with panels a-c only |
+| 06 | `R/06_Fig3.R` | `results/figs/Fig_3.png` | Figure 3 |
 | 07 | `R/07_FigS_precipitation.R` | `results/figs/PPT_southern_Chile.png` | Figure of the appendix: cells and series of the precipitation |
 | Python | `python/fig1_map.py` | `results/figs/Fig_1.png` | Figure 1 |
 

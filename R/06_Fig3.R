@@ -6,7 +6,6 @@
 # The first year is the initial value given to the model and is not drawn in d-f.
 # The key is drawn once, in panel a. Every panel a-c carries the predictors of its model, with
 # 'M' the model without predictors.
-# Two files are written: Fig_3.png (panels a-f) and Fig_3b.png (panels a-c only).
 if (!exists("PROJ")) source(file.path(rprojroot::find_root(rprojroot::has_file("R/config.R")), "R", "config.R"))
 source(file.path(PROJ, "R", "lib", "fig_theme.R"))
 
@@ -70,4 +69,3 @@ for (i in seq_along(STOCKS)) {
 }
 fig <- wrap_plots(panels, ncol = 2, widths = c(1.6, 1))
 save_fig(fig, "Fig_3", width_cm = 18, height_cm = 20)
-save_fig(wrap_plots(panels[c(1, 3, 5)], ncol = 1), "Fig_3b", width_cm = 12, height_cm = 20)
