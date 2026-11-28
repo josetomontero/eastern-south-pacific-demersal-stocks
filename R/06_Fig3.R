@@ -25,7 +25,8 @@ PT_IN <- 2.0; PT_STROKE <- 0.35                       # observed points: black w
 CI_ALPHA <- 0.30; PI_ALPHA <- 0.12                    # bands of the prediction
 fy <- function(lim, f) lim[1] + f * diff(lim)         # position as a fraction of the axis range
 
-# key of panel a: rows below the label of the model, in the upper-right corner
+# key of panel a: rows below the label of the model, in the upper-right corner. The label of the model starts
+# at LEG_X in every panel, so it is aligned with the key.
 LEG_X <- 2004.5; LEG_W <- 1.6; LEG_T <- 2.3; LEG_S <- 2.2
 LEG_F <- c(0.895, 0.845, 0.795, 0.745)
 k_obs  <- function(x, y, dy) list(annotate("point", x = x + LEG_W / 2, y = y, shape = 21, fill = OBS_COL, colour = "white", size = PT_IN, stroke = PT_STROKE))
@@ -53,7 +54,7 @@ for (i in seq_along(STOCKS)) {
     geom_line(data = s, aes(year, Sim2), colour = PRED_COL, linewidth = 0.9) +
     geom_point(data = s, aes(year, observed), shape = 21, fill = OBS_COL, colour = "white", size = PT_IN, stroke = PT_STROKE) +
     letter(letters[i]) +
-    annotate("text", x = XLIM[2] - 0.6, y = fy(ylim, 0.955), label = model_label(code), hjust = 1, vjust = 0.5, size = 2.6) +
+    annotate("text", x = LEG_X, y = fy(ylim, 0.955), label = model_label(code), hjust = 0, vjust = 0.5, size = 2.6) +   # left edge on the left edge of the key
     scale_x_continuous(breaks = seq(1980, 2020, 10)) +
     coord_cartesian(xlim = XLIM, ylim = ylim, expand = FALSE, clip = "off") +
     labs(x = if (i == length(STOCKS)) "Year" else NULL, y = "Biomass (thousand tons)") +
