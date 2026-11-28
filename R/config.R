@@ -18,12 +18,11 @@ invisible(lapply(c(file.path(PROJ, "data", "derived"), file.path(RES, c("tables"
   function(p) dir.create(p, recursive = TRUE, showWarnings = FALSE)))
 
 # Shared helpers
-source(file.path(PROJ, "R", "lib", "auto_R_Verhulst_8.R"))   # pop_models(): builds and fits the 27 model structures of three predictors
-source(file.path(PROJ, "R", "lib", "simula_v3.R"))           # simula3(): complete-trajectory simulation
-source(file.path(PROJ, "R", "lib", "model_selector.R"))      # modelSelector(): picks one model and its simulation strings
+source(file.path(PROJ, "R", "lib", "royama_models.R"))   # royama_models(): fits the 27 model structures of three predictors
+source(file.path(PROJ, "R", "lib", "simula_v3.R"))       # simula3(): complete-trajectory simulation
 
 # Stocks. `years` are the years of the reproductive rate R_t = ln(B_t+1 / B_t). `unit` is the unit
-# of the biomass inside the models (the intraspecific competition parameter c depends on it).
+# of the biomass inside the models (the competition parameter C = ln(c) depends on it).
 # The three stocks are modeled in t.
 STOCKS <- list(
   SBW = list(name = "Southern blue whiting", species = "Micromesistius australis", years = c(1978, 2019), unit = "t"),
@@ -32,8 +31,8 @@ STOCKS <- list(
 )
 
 # Environmental predictors (columns of the stock datasets) and their smoothing parameter
-# (cubic smoothing spline, smooth.spline). Every model holds the exploitation rate and at most two
-# of these five.
+# (cubic smoothing spline, smooth.spline). Every model holds at most three predictors: the
+# exploitation rate and at most two of these five.
 ENV  <- c("SAMwi", "SAMsp", "PPT", "SST", "ENSO")
 SPAR <- c(SAMwi = 0.45, SAMsp = 0.45, PPT = 0.45, SST = 0.35, ENSO = 0.35)
 

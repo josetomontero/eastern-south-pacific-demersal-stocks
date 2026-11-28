@@ -1,34 +1,35 @@
 Candidate models and selection (R/03_fit_models.R)
 
 == Southern blue whiting (SBW), 1978-2019, n = 42, Rm = 0.13
-models fitted: 153; converged: 153; valid: 85; models with DAICc < 2: 1
+models fitted: 153; with a finite estimate of C: 133; models with DAICc < 2: 1
 models with DAICc < 2:
-   ID 133  R ~ 0.13 - (c) * exp(Xt) + b * U + e * PPT + d * ENSO          K 4  DAICc 0.00  ER 1.00  wi 0.999  R2 0.907  RMSD 0.0550
-selected (fewest parameters, then lowest RMSD): ID 133  R ~ 0.13 - (c) * exp(Xt) + b * U + e * PPT + d * ENSO  [DAICc 0.00, wi 0.999, R2 0.907, RMSD 0.0550]
-model with U only (vertical): ID 9  R ~ 0.13 - (c) * exp(Xt) + b * U  [valid TRUE, DAICc 43.79, R2 0.702, RMSD 0.1972]
-model without predictors: ID 1  [valid TRUE, DAICc 131.64, R2 0.087, RMSD 1.0132]
+   ID 133  R ~ 0.13 - exp(C + Xt)+b*U+e*PPT+d*ENSO                        K 4  DAICc 0.00  ER 1.00  wi 0.999  R2 0.907  RMSD 0.0541
+selected (fewest parameters, then lowest RMSD): ID 133  R ~ 0.13 - exp(C + Xt)+b*U+e*PPT+d*ENSO  [DAICc 0.00, wi 0.999, R2 0.907, RMSD 0.0541]
+model with U only (vertical): ID 9  R ~ 0.13 - exp(C + Xt)+b*U  [estimable TRUE, DAICc 43.79, wi 0.000, R2 0.702, RMSD 0.1935]
+model without predictors: ID 1  [estimable TRUE, DAICc 131.64, R2 0.087, RMSD 1.0132]
 sum of weights by predictor: U 1.000; SAMwi 0.000; SAMsp 0.000; PPT 1.000; SST 0.001; ENSO 0.999
 95% confidence set of models: 1 models
 
 == Patagonian grenadier (PTG), 1985-2019, n = 35, Rm = 0.19
-models fitted: 153; converged: 153; valid: 82; models with DAICc < 2: 1
+models fitted: 153; with a finite estimate of C: 147; models with DAICc < 2: 2
 models with DAICc < 2:
-   ID  26  R ~ 0.19 - (c + e * SAMwi) * exp(Xt) + b * U + d * SAMsp       K 4  DAICc 0.00  ER 1.00  wi 0.206  R2 0.659  RMSD 0.1164
-selected (fewest parameters, then lowest RMSD): ID 26  R ~ 0.19 - (c + e * SAMwi) * exp(Xt) + b * U + d * SAMsp  [DAICc 0.00, wi 0.206, R2 0.659, RMSD 0.1164]
-model with U only (vertical): ID 9  R ~ 0.19 - (c) * exp(Xt) + b * U  [valid TRUE, DAICc 3.50, R2 0.577, RMSD 0.2011]
-model without predictors: ID 1  [valid TRUE, DAICc 53.29, R2 0.000, RMSD 0.8042]
-sum of weights by predictor: U 1.000; SAMwi 0.486; SAMsp 0.499; PPT 0.172; SST 0.208; ENSO 0.317
-95% confidence set of models: 31 models
+   ID  37  R ~ 0.19 - exp(C+e*SAMwi+d*PPT + Xt)+b*U                       K 4  DAICc 0.00  ER 1.00  wi 0.323  R2 0.727  RMSD 0.1261
+   ID 134  R ~ 0.19 - exp(C+e*PPT+d*ENSO + Xt)+b*U                        K 4  DAICc 0.43  ER 1.24  wi 0.261  R2 0.732  RMSD 0.1334
+selected (fewest parameters, then lowest RMSD): ID 37  R ~ 0.19 - exp(C+e*SAMwi+d*PPT + Xt)+b*U  [DAICc 0.00, wi 0.323, R2 0.727, RMSD 0.1261]
+model with U only (vertical): ID 9  R ~ 0.19 - exp(C + Xt)+b*U  [estimable TRUE, DAICc 9.07, wi 0.003, R2 0.577, RMSD 0.1867]
+model without predictors: ID 1  [estimable TRUE, DAICc 58.85, R2 0.000, RMSD 0.8042]
+sum of weights by predictor: U 1.000; SAMwi 0.423; SAMsp 0.140; PPT 0.873; SST 0.103; ENSO 0.368
+95% confidence set of models: 24 models
 
 == Southern hake (SH), 1977-2018, n = 42, Rm = 0.02
-models fitted: 153; converged: 153; valid: 145; models with DAICc < 2: 3
+models fitted: 153; with a finite estimate of C: 153; models with DAICc < 2: 3
 models with DAICc < 2:
-   ID  35  R ~ 0.02 - (c) * exp(Xt) + b * U + e * SAMwi + d * PPT         K 4  DAICc 0.00  ER 1.00  wi 0.413  R2 0.828  RMSD 0.0362
-   ID 127  R ~ 0.02 - (c + d * SST) * exp(Xt) + b * U + e * PPT           K 4  DAICc 0.93  ER 1.59  wi 0.260  R2 0.825  RMSD 0.0465
-   ID  44  R ~ 0.02 - (c + e * SAMwi) * exp(Xt) + b * U + d * PPT         K 4  DAICc 1.97  ER 2.68  wi 0.154  R2 0.820  RMSD 0.0385
-selected (fewest parameters, then lowest RMSD): ID 35  R ~ 0.02 - (c) * exp(Xt) + b * U + e * SAMwi + d * PPT  [DAICc 0.00, wi 0.413, R2 0.828, RMSD 0.0362]
-model with U only (vertical): ID 9  R ~ 0.02 - (c) * exp(Xt) + b * U  [valid TRUE, DAICc 48.98, R2 0.597, RMSD 0.1118]
-model without predictors: ID 1  [valid TRUE, DAICc 58.90, R2 0.173, RMSD 0.0813]
-sum of weights by predictor: U 1.000; SAMwi 0.578; SAMsp 0.079; PPT 0.984; SST 0.301; ENSO 0.031
+   ID  35  R ~ 0.02 - exp(C + Xt)+b*U+e*SAMwi+d*PPT                       K 4  DAICc 0.00  ER 1.00  wi 0.392  R2 0.828  RMSD 0.0374
+   ID 127  R ~ 0.02 - exp(C+d*SST + Xt)+b*U+e*PPT                         K 4  DAICc 0.73  ER 1.44  wi 0.272  R2 0.826  RMSD 0.0490
+   ID  44  R ~ 0.02 - exp(C+e*SAMwi + Xt)+b*U+d*PPT                       K 4  DAICc 1.73  ER 2.38  wi 0.165  R2 0.821  RMSD 0.0391
+selected (fewest parameters, then lowest RMSD): ID 35  R ~ 0.02 - exp(C + Xt)+b*U+e*SAMwi+d*PPT  [DAICc 0.00, wi 0.392, R2 0.828, RMSD 0.0374]
+model with U only (vertical): ID 9  R ~ 0.02 - exp(C + Xt)+b*U  [estimable TRUE, DAICc 48.98, wi 0.000, R2 0.597, RMSD 0.1206]
+model without predictors: ID 1  [estimable TRUE, DAICc 58.90, R2 0.173, RMSD 0.0813]
+sum of weights by predictor: U 1.000; SAMwi 0.570; SAMsp 0.077; PPT 0.983; SST 0.315; ENSO 0.030
 95% confidence set of models: 8 models
 

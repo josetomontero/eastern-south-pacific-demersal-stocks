@@ -8,7 +8,7 @@ steps <- c("00_study_area_polygons",
            if (file.exists(HADISST_NC)) "00_extract_SST_HadISST" else { message("HadISST_sst.nc not found: skipping 00_extract_SST_HadISST.R (using the distributed SST series)"); NULL },
            if (file.exists(CRU_PRE_NC)) "00_extract_PPT_CRU" else { message("CRU precipitation file not found: skipping 00_extract_PPT_CRU.R (using the distributed precipitation series)"); NULL },
            "01_smooth_climate", "02_build_datasets", "03_fit_models", "04_simulations", "05_Fig2", "06_Fig3",
-           "07_FigS_precipitation")
+           "07_FigS_precipitation", "08_FigS_reproduction_curve", "09_FigS_predictor_effects", "10_model_checks")
 for (s in steps) {
   cat("\n==========", s, "==========\n")
   .step <- s; .t0 <- proc.time()[["elapsed"]]   # the scripts run in this session and define variables such as s

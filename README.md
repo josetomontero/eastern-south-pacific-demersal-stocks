@@ -21,16 +21,17 @@ PYTHON=/path/to/python Rscript run_all.R   # to choose the Python interpreter of
 ```
 
 `run_all.R` runs the R steps in one R session and then the Python map. All outputs are written to
-`results/` and `data/derived/`. The complete run takes about one minute. Each R script can also be
-run alone from the repository root (`Rscript R/<script>.R`) once the earlier steps have been run.
+`results/` and `data/derived/`. The complete run takes a few minutes, most of them in
+`R/03_fit_models.R`. Each R script can also be run alone from the repository root
+(`Rscript R/<script>.R`) once the earlier steps have been run.
 
 Figures are written as PNG at 600 dpi. The figure number is not printed inside the files.
 
 ## Software
 
-- R 4.5.1 with the packages rprojroot, minpack.lm, qpcR, MuMIn, plyr, stringr, stringi, rsample,
-  MASS, sf, ggplot2, patchwork and ragg. The packages loaded by the steps and their versions are
-  written to `results/sessionInfo.txt`.
+- R 4.5.1 with the packages rprojroot, minpack.lm, MuMIn, plyr, MASS, sf, ggplot2, patchwork and
+  ragg. The packages loaded by the steps and their versions are written to
+  `results/sessionInfo.txt`.
 - The optional steps `R/00_extract_SST_HadISST.R` and `R/00_extract_PPT_CRU.R` also need the
   package terra.
 - Python 3.9 or later with matplotlib, numpy, pyproj and shapely 2 (Figure 1 only).
@@ -38,7 +39,8 @@ Figures are written as PNG at 600 dpi. The figure number is not printed inside t
 AICc in the model tables is `MuMIn::AICc`, where the residual variance counts as a parameter.
 
 Random numbers. Every step that draws random numbers sets its seed in the script
-(`set.seed(122)` before the candidate models, seed 6 inside `simula3()`).
+(seed 1 inside `royama_models()` for the starting values of the fits, seed 6 inside `simula3()`,
+`set.seed(1)` in `R/10_model_checks.R`).
 
 ## Steps and outputs
 
@@ -54,6 +56,9 @@ Random numbers. Every step that draws random numbers sets its seed in the script
 | 05 | `R/05_Fig2.R` | `results/figs/Fig_2.png` | Figure 2. Its environmental panels show the annual values. The smoothed series are in `climate_smoothing.png` |
 | 06 | `R/06_Fig3.R` | `results/figs/Fig_3.png` | Figure 3 |
 | 07 | `R/07_FigS_precipitation.R` | `results/figs/PPT_southern_Chile.png` | Figure of the appendix: cells and series of the precipitation |
+| 08 | `R/08_FigS_reproduction_curve.R` | `results/figs/Reproduction_curve_effects.png` | Figure of the appendix: vertical and lateral effects on the reproduction curve, with illustrative values |
+| 09 | `R/09_FigS_predictor_effects.R` | `results/figs/Predictor_effects.png`, `results/tables/predictor_effects_equilibria.txt` | Figure of the appendix: reproduction curve of the selected model of each stock with each environmental predictor at its lower and at its upper quartile, and the equilibria of those curves |
+| 10 | `R/10_model_checks.R` | `results/tables/model_checks.txt`, `implied_equilibrium.txt` | Checks of the selected model of each stock: precipitation against a linear trend, autocorrelation of the residuals and equilibrium biomass without fishing in each year |
 | Python | `python/fig1_map.py` | `results/figs/Fig_1.png` | Figure 1 |
 
 `run_all.R` also writes the R version and the packages of the run to `results/sessionInfo.txt`.
@@ -63,10 +68,14 @@ The columns of every table are described in `METADATA.md`.
 ## Method
 
 Model. R_t = ln(B_t+1 / B_t) is the realized per capita rate of change of the total biomass and
-X_t = ln(B_t). The models have the form R_t = Rm − (c + lateral terms) exp(X_t) + vertical terms.
-Rm is fixed at the highest observed R_t of the stock, rounded to two decimals. A predictor with a
-lateral effect acts on intraspecific competition and a predictor with a vertical effect acts on the
-reproductive rate.
+X_t = ln(B_t). The models have the form of equation 4.9 of Royama (2021),
+R_t = (Rm + vertical terms) − exp[(C + lateral terms) + X_t]. Rm is the maximum per capita rate of
+change, fixed at the highest observed R_t of the stock, rounded to two decimals. C = ln(c) is the
+logarithm of the intraspecific competition parameter of R_t = Rm − c exp(X_t). A predictor with a
+lateral effect acts on C and moves the reproduction curve along the X axis. A predictor with a
+vertical effect acts on Rm and moves the curve up or down. The lateral effect is inside the
+exponential, so the competition term exp(C + lateral terms) is positive for any value of the
+predictors.
 
 Predictors. The fishing variable `U` is the exploitation rate, catch / total biomass. The
 environmental predictors are the Southern Annular Mode index of winter and of spring (`SAMwi`,
@@ -76,13 +85,22 @@ Niño 3.4 region (`ENSO`). Each series is smoothed with a cubic smoothing spline
 (`stats::smooth.spline`) over its full record. The smoothing parameters and the equivalent degrees
 of freedom are in `results/tables/climate_smoothing.txt`.
 
-Candidate models. Every model holds the exploitation rate and at most two environmental
-predictors, each as a lateral or as a vertical effect, which gives 153 models per stock. They are
-fitted by nonlinear least squares (`minpack.lm::nlsLM`).
+Candidate models. Every model holds at most three predictors, the exploitation rate and at most
+two environmental predictors, each as a lateral or as a vertical effect, which gives 153 models
+per stock. They are fitted by nonlinear least squares (`minpack.lm::nlsLM`) in two steps. First
+the model is written with standardized predictors, which is the same model, better conditioned,
+and it is fitted from 33 starting values. The fit with the lowest residual sum of squares is
+kept. Then the estimates are converted to the units of the predictors and the model is fitted
+once more from them. The script stops if the two residual sums of squares differ.
 
-Validity. A model is valid when its competition term (c + lateral terms) is positive in every
-year. Otherwise the model has no equilibrium in some years. Invalid models are excluded before
-computing AICc differences and Akaike weights.
+Models without a finite estimate of C. In some models the residual sum of squares keeps
+decreasing as C goes to minus infinity. The fit removes the intraspecific competition, the
+least-squares estimate of C does not exist and the model has no equilibrium at the mean of its
+predictors. In the first step C, at the mean of the lateral predictors, is bounded below at the
+value that places the equilibrium at 1000 times the highest observed biomass. A model whose best
+fit ends at that bound is flagged `estimable = FALSE`. These models are listed without parameters
+and are left out of the comparison. AICc differences and Akaike weights are computed over the
+estimable models of the stock.
 
 Selection. Models within two AICc units of the lowest AICc have substantial support (Burnham &
 Anderson 2002). Among them the model with fewest parameters is taken and, with the same number of
@@ -103,9 +121,13 @@ R². The column `R2` is the squared correlation between the observed and the fit
 description of the fit and not a measure of goodness of fit of a nonlinear model.
 
 Shared code. `R/config.R` (project root, stocks, predictors, smoothing parameters),
-`R/lib/auto_R_Verhulst_8.R` (`pop_models()`, builds and fits the model structures listed in
-`data/model_templates/`), `R/lib/simula_v3.R` (`simula3()`), `R/lib/model_selector.R`,
-`R/lib/fig_theme.R`.
+`R/lib/royama_models.R` (`royama_models()`, fits the model structures listed in
+`data/model_templates/`, and `royama_parts()`, gives the lateral and the vertical part of a model
+formula), `R/lib/simula_v3.R` (`simula3()`), `R/lib/fig_theme.R`.
+
+Previous form of the lateral effect. The analysis with the previous form of the lateral effect,
+R_t = Rm − (c + lateral terms) exp(X_t) + vertical terms, is kept under the git tag
+`v0-linear-lateral`.
 
 ## Outputs that are not regenerated
 
@@ -141,8 +163,9 @@ Shared code. `R/config.R` (project root, stocks, predictors, smoothing parameter
 - `LME_Humboldt.gpkg`. Humboldt Current Large Marine Ecosystem polygon (NOAA LME program).
 - `natural_earth_paises_10m.geojson`. Natural Earth 1:10m countries.
 
-`data/model_templates/`. Predictor combinations expanded by `pop_models()` into the 27 model
-structures of three predictors.
+`data/model_templates/`. The 27 model structures of three predictors that `royama_models()` fits
+(`allComb2.txt`) and the same terms as `simula3()` evaluates them (`allComb2_sim.txt`). Column
+`det1` holds the lateral terms and `det2` the vertical terms.
 
 `figures/`. Silhouettes of the three species, used in Figure 1.
 
@@ -169,6 +192,9 @@ Rayner, N. A., Parker, D. E., Horton, E. B., Folland, C. K., Alexander, L. V., R
 E. C., & Kaplan, A. (2003). Global analyses of sea surface temperature, sea ice, and night marine
 air temperature since the late nineteenth century. Journal of Geophysical Research, 108(D14), 4407.
 <https://doi.org/10.1029/2002JD002670>
+
+Royama, T. (2021). Animal population ecology: an analytical approach. Cambridge University Press.
+<https://doi.org/10.1017/9781108951135>
 
 ## License
 

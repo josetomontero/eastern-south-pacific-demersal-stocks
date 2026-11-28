@@ -1,5 +1,5 @@
 # Complete-trajectory simulations of the selected model, of the other models within two AICc
-# units and of the model with the exploitation rate only (when it is valid), for each stock.
+# units and of the model with the exploitation rate only (when it has a finite estimate of C), for each stock.
 #
 # simula3() gives the model the first observed biomass and predicts the rest of the series.
 # Each of 5000 draws of the parameters (multivariate normal with the estimates and their

@@ -7,14 +7,16 @@ Stocks. `SBW` is southern blue whiting (*Micromesistius australis*), `PTG` Patag
 (*Macruronus magellanicus*) and `SH` southern hake (*Merluccius australis*).
 
 Notation of the models. `R` is the realized per capita rate of change of the total biomass,
-R_t = ln(B_t+1 / B_t). `Xt` is the natural logarithm of the total biomass in t. The first number of
-a model is the maximum per capita rate of change (Rm), fixed at the highest observed R_t of the
-stock. `U` is the exploitation rate (catch / total biomass), `SAMwi` and `SAMsp` the smoothed Southern Annular Mode index of
+R_t = ln(B_t+1 / B_t). `Xt` is the natural logarithm of the total biomass in t. The models have the
+form of equation 4.9 of Royama (2021), R_t = (Rm + vertical terms) − exp[(C + lateral terms) + X_t].
+The first number of a model is the maximum per capita rate of change (Rm), fixed at the highest
+observed R_t of the stock. `C` is the logarithm of the intraspecific competition parameter,
+C = ln(c). `U` is the exploitation rate (catch / total biomass), `SAMwi` and `SAMsp` the smoothed Southern Annular Mode index of
 winter and of spring, `PPT` the smoothed annual precipitation of southern Chile, `SST` the smoothed
 annual mean sea surface temperature of the fishing region and `ENSO` the smoothed annual mean sea
 surface temperature of the Niño 3.4 region. All the predictors are of the same year as `R`.
-Variables inside the parentheses that multiply `exp(Xt)` act on intraspecific competition (lateral
-effect) and variables outside act on the reproductive rate (vertical effect).
+Variables inside `exp()`, added to `C`, act on intraspecific competition (lateral effect) and
+variables outside act on the maximum per capita rate of change (vertical effect).
 
 ## data/fisheries/IFOP_assessments_2020.txt
 
@@ -104,7 +106,8 @@ Analysis dataset of a stock, one row per year.
 
 ## results/tables/candidate_models_SBW.csv, candidate_models_PTG.csv, candidate_models_SH.csv
 
-The 153 candidate models of a stock, one row per model, ordered by validity and AICc.
+The 153 candidate models of a stock, one row per model. The estimable models come first, ordered by
+AICc. The models that are not estimable follow, without parameters (`NA`).
 
 | Column | Description |
 |---|---|
@@ -112,26 +115,75 @@ The 153 candidate models of a stock, one row per model, ordered by validity and 
 | `ID` | Number of the model |
 | `Models` | Model formula |
 | `lateral`, `vertical` | Predictors with a lateral effect and with a vertical effect |
-| `N.param` | Number of estimated parameters |
-| `c` | Intraspecific competition parameter, with the biomass in t |
-| `b`, `e`, `d` | Coefficients of the predictors, as written in `Models`. `b` is the coefficient of U |
+| `N.param` | Number of estimated parameters, `C` and one coefficient per predictor |
+| `C` | Logarithm of the intraspecific competition parameter, C = ln(c), with the biomass in t. In a model with lateral predictors it is the value at zero of those predictors |
+| `b`, `e`, `d` | Coefficients of the predictors, as written in `Models`, in the units of the predictors. `b` is the coefficient of U |
+| `C_mean` | `C` plus the lateral terms at the mean of the lateral predictors, that is, the logarithm of the competition parameter in mean conditions. It is `C` in a model without lateral predictors |
 | `AICc` | Akaike information criterion corrected for small samples |
 | `R2` | Squared correlation between the observed and the fitted reproductive rates |
 | `RMSD` | Root mean squared deviation between the observed and the simulated log biomass, every predicted year against the observation of the same year |
-| `min_k` | Lowest value of the competition term of the model over the years |
-| `valid` | `TRUE` when the competition term is positive in every year |
-| `converged` | `TRUE` when the fit converged |
-| `DAICc` | Difference in AICc from the valid model with the lowest AICc |
-| `wi` | Akaike weight over the valid models |
-| `evidence_ratio` | exp(DAICc / 2), evidence of the valid model with the lowest AICc against the model |
+| `estimable` | `TRUE` when the model has a finite least-squares estimate of `C`. `FALSE` when the fit removes the intraspecific competition (`C` goes to minus infinity and the best fit ends at the lower bound of `C` set in `R/lib/royama_models.R`). Such a model has no equilibrium, is listed without parameters and is not part of the comparison |
+| `DAICc` | Difference in AICc from the estimable model with the lowest AICc |
+| `wi` | Akaike weight over the estimable models |
+| `evidence_ratio` | exp(DAICc / 2), evidence of the estimable model with the lowest AICc against the model |
+
+In a model that is not estimable the columns `C`, `b`, `e`, `d`, `C_mean`, `AICc`, `R2`, `RMSD`,
+`DAICc`, `wi` and `evidence_ratio` are `NA`.
 
 ## results/tables/selected_models.txt
 
-Models of Table 1, with the columns of the `candidate_models` files. `stock` is the stock code, `Rm`
-the fixed maximum per capita rate of change and `role` the role of the model: `selected`, `U only`
-(the model with the exploitation rate as a vertical effect and no environmental predictor) or
-`DAICc < 2` (another model within two AICc units of the lowest AICc). For an invalid model `DAICc`
-is its difference from the valid model with the lowest AICc and `wi` is 0.
+Models of Table 1, with the columns `ID`, `Models`, `N.param`, `C`, `b`, `e`, `d`, `C_mean`, `AICc`,
+`DAICc`, `wi`, `R2`, `RMSD` and `estimable` of the `candidate_models` files. `stock` is the stock
+code, `Rm` the fixed maximum per capita rate of change and `role` the role of the model: `selected`,
+`U only` (the model with the exploitation rate as a vertical effect and no environmental predictor)
+or `DAICc < 2` (another model within two AICc units of the lowest AICc). A U-only model that is not
+estimable is listed with `NA` in its parameters and in `AICc`, `DAICc`, `wi`, `R2` and `RMSD`.
+
+## results/tables/predictor_effects_equilibria.txt
+
+Equilibria of the reproduction curves of the figure `Predictor_effects.png`. One row per stock,
+environmental predictor of its selected model and level of the predictor.
+
+| Column | Description |
+|---|---|
+| `stock` | Stock code |
+| `predictor` | Environmental predictor of the selected model |
+| `effect` | Effect of the predictor in the selected model, `lateral` or `vertical` |
+| `level` | `lower quartile` or `upper quartile` of the predictor over the years of the stock |
+| `value` | Value of the predictor at that level, in its unit |
+| `equilibrium_kt` | Equilibrium biomass (R = 0) of the selected model with the predictor at that level and the other predictors, including the exploitation rate, at their means, in thousand t. `NA` when Rm plus the vertical terms is not positive and the curve has no equilibrium |
+| `observed_min_kt`, `observed_max_kt` | Lowest and highest total biomass of the years of the stock dataset, in thousand t |
+| `within_observed` | `TRUE` when the equilibrium lies within the observed biomass. Only these equilibria are drawn in the figure |
+
+## results/tables/model_checks.txt
+
+Checks of the selected model of each stock, one row per stock.
+
+| Column | Description |
+|---|---|
+| `stock` | Stock code |
+| `ID`, `model` | Number and formula of the selected model |
+| `AICc` | AICc of the selected model |
+| `DAICc_calendar_year_for_PPT` | AICc of the selected model fitted with the calendar year in the place of precipitation, minus `AICc` |
+| `DAICc_centered_year_for_PPT` | The same with the year centered on the mean year of the stock |
+| `DAICc_year_free_origin_for_PPT` | The same with the year with a free origin, which adds one parameter |
+| `residual_lag1_autocorrelation` | Lag-1 autocorrelation of the residuals of the selected model |
+| `Ljung_Box_p` | P value of the Ljung-Box test of the residuals with 5 lags (`stats::Box.test`) |
+
+The three `DAICc` columns are `NA` when the selected model does not hold precipitation. A positive
+value means that precipitation fits better than a linear trend.
+
+## results/tables/implied_equilibrium.txt
+
+Equilibrium biomass that the selected model of each stock implies in each year without fishing, one
+row per stock and year.
+
+| Column | Description |
+|---|---|
+| `stock` | Stock code |
+| `year` | Year |
+| `biomass_kt` | Total biomass of the IFOP assessment, in thousand t |
+| `equilibrium_without_fishing_kt` | exp(ln(Rm + vertical environmental terms) − C − lateral environmental terms), in thousand t. The term of the exploitation rate is left out. `NA` when Rm plus the vertical environmental terms is not positive |
 
 ## Other tables of results/tables
 
@@ -145,7 +197,7 @@ is its difference from the valid model with the lowest AICc and `wi` is 0.
 
 `fits_SBW.rds`, `fits_PTG.rds` and `fits_SH.rds` are R objects with the fitted models that are
 simulated (the selected model, the other models within two AICc units and the U-only model when it
-is valid), their simulation formulas and their data. `sim_SBW.txt`, `sim_PTG.txt` and `sim_SH.txt`
+is estimable), their simulation formulas and their data. `sim_SBW.txt`, `sim_PTG.txt` and `sim_SH.txt`
 hold the simulations of Figure 3, in thousand t: `stock`, `ID` and `role` of the model, `year`,
 observed biomass (`observed`), median of the complete-trajectory prediction (`Sim2`), its 95%
 confidence interval from parameter uncertainty (`Sim2.CI.L`, `Sim2.CI.U`) and the 95% prediction
