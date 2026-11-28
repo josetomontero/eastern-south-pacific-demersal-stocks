@@ -11,7 +11,7 @@ if (!exists("PROJ")) source(file.path(rprojroot::find_root(rprojroot::has_file("
 source(file.path(PROJ, "R", "lib", "fig_theme.R"))
 
 YEARS <- 1977:2020
-letter <- function(l) annotate("text", x = -Inf, y = Inf, label = paste0(l, ")"), hjust = -0.7, vjust = 1.5, size = 3.4)
+letter <- function(l) annotate("text", x = -Inf, y = Inf, label = paste0(l, ")"), hjust = -0.7, vjust = 1.5, size = 3.4, fontface = "plain")
 theme_fig2 <- theme_pub() + theme(legend.position = "none", plot.margin = margin(3, 6, 1, 3))
 
 # ---- stocks -------------------------------------------------------------------------------

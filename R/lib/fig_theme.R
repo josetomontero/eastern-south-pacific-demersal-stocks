@@ -11,7 +11,6 @@ theme_pub <- function(base_size = 9) {
           axis.title = element_text(size = base_size), axis.text = element_text(size = base_size - 1, colour = "black"),
           legend.text = element_text(size = base_size - 1.5), legend.title = element_blank(),
           legend.key.size = unit(0.35, "cm"), legend.background = element_blank(),
-          plot.tag = element_text(size = base_size), plot.tag.position = c(0.01, 0.99),
           plot.margin = margin(4, 6, 2, 2))
 }
 

@@ -15,7 +15,7 @@ model_label <- function(code) {
   v <- unlist(regmatches(f, gregexpr("U|SAMwi|SAMsp|PPT|SST|ENSO", f)))
   paste(c("M", v[order(match(v, c("U", ENV)))]), collapse = " + ")   # U first, then the environmental predictors
 }
-letter <- function(l) annotate("text", x = -Inf, y = Inf, label = paste0(l, ")"), hjust = -0.7, vjust = 1.5, size = 3.4)   # inside, upper left
+letter <- function(l) annotate("text", x = -Inf, y = Inf, label = paste0(l, ")"), hjust = -0.7, vjust = 1.5, size = 3.4, fontface = "plain")   # inside, upper left
 XLIM <- c(1976, 2021.5)
 PT_IN <- 2.0; PT_STROKE <- 0.35                       # observed points: black with a thin white rim
 CI_ALPHA <- 0.30; PI_ALPHA <- 0.12                    # bands of the prediction

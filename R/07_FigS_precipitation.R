@@ -16,7 +16,7 @@ map <- ggplot() +
   geom_sf(data = land, fill = "grey92", colour = "grey60", linewidth = 0.2) +
   geom_point(data = cells[!cells$in_chile, ], aes(lon, lat), shape = 22, fill = "white", colour = "grey55", size = 0.9, stroke = 0.25) +
   geom_point(data = cells[cells$in_chile, ], aes(lon, lat), shape = 22, fill = "#2f5f9e", colour = "#2f5f9e", size = 0.9, stroke = 0.25) +
-  annotate("text", x = -Inf, y = Inf, label = "a)", hjust = -0.7, vjust = 1.5, size = 3.4) +
+  annotate("text", x = -Inf, y = Inf, label = "a)", hjust = -0.7, vjust = 1.5, size = 3.4, fontface = "plain") +
   coord_sf(xlim = c(-80.5, -63), ylim = c(-57.5, -36.5), expand = FALSE) +
   scale_x_continuous(breaks = c(-80, -75, -70, -65)) + scale_y_continuous(breaks = seq(-55, -40, 5)) +
   labs(x = NULL, y = NULL) + theme_pub() + theme(panel.border = element_rect(fill = NA, colour = "black", linewidth = 0.3), axis.line = element_blank())
@@ -26,7 +26,7 @@ series <- ggplot(p, aes(year)) +
   geom_line(aes(y = PPT_raw), colour = "grey70", linewidth = 0.3) +
   geom_point(aes(y = PPT_raw), colour = "grey35", size = 0.9) +
   geom_line(aes(y = PPT), colour = PRED_COL, linewidth = 0.8) +
-  annotate("text", x = -Inf, y = Inf, label = "b)", hjust = -0.7, vjust = 1.5, size = 3.4) +
+  annotate("text", x = -Inf, y = Inf, label = "b)", hjust = -0.7, vjust = 1.5, size = 3.4, fontface = "plain") +
   scale_y_continuous(expand = expansion(mult = c(0.05, 0.14))) +
   labs(x = "Year", y = "Annual precipitation (mm)") + theme_pub()
 
