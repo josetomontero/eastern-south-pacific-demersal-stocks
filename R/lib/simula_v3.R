@@ -7,11 +7,13 @@
 # Arguments: initial value No, fitted model Mobj, the two simulation strings formN, years, observed
 #   log biomass Nt, predictors V1 to V3, number of draws iter, process_error (TRUE/FALSE) and seed.
 # Returns a data frame with years, Nt, Sim1, Sim2, Sim1.CI.L/U, Sim2.CI.L/U and, when
-# process_error = TRUE, Sim2.PI.L / Sim2.PI.U (parameter + process error).
+# process_error = TRUE, Sim2.PI.L / Sim2.PI.U (parameter + process error). With keep_draws = TRUE
+# the complete trajectory of every parameter draw is attached as attribute "draws". Two calls with
+# the same seed use the same draws, so their trajectories can be compared draw by draw.
 # Sim1 = one-step-ahead prediction from the observed value; Sim2 = complete trajectory.
 simula3 <- function(No, Mobj, formN, years, Nt, V1, V2, V3, iter = 5000,
                     ylab = "", xlab = "", plot = "no", log = "no",
-                    process_error = TRUE, seed = 6) {
+                    process_error = TRUE, seed = 6, keep_draws = FALSE) {
   require(MASS)
   set.seed(seed)
   param <- c(Mobj$m$getAllPars())
@@ -52,6 +54,7 @@ simula3 <- function(No, Mobj, formN, years, Nt, V1, V2, V3, iter = 5000,
     out$Sim2.PI.median <- f(c(No, qqN2p[, 2]))
   }
   attr(out, "sigma") <- sigma
+  if (keep_draws) attr(out, "draws") <- rbind(rep(No, iter), N2)   # log biomass of every draw, parameter uncertainty only (rows = years)
   if (plot == "yes") {
     plot(out$years, out$Nt, pch = 19, cex = .6, xlab = xlab, ylab = ylab,
          ylim = range(c(out$Nt, out$Sim2.CI.L, out$Sim2.CI.U, out$Sim2.PI.L, out$Sim2.PI.U), na.rm = TRUE))

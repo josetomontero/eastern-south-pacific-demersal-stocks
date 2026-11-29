@@ -59,7 +59,7 @@ Random numbers. Every step that draws random numbers sets its seed in the script
 | 06 | `R/06_Fig3.R` | `results/figs/Fig_3.png` | Figure 3 |
 | 07 | `R/07_FigS_precipitation.R` | `results/figs/PPT_southern_Chile.png` | Figure of the appendix: cells and series of the precipitation |
 | 08 | `R/08_FigS_reproduction_curve.R` | `results/figs/Reproduction_curve_effects.png` | Figure of the appendix: vertical and lateral effects on the reproduction curve, with illustrative values |
-| 09 | `R/09_Fig4_predictor_effects.R` | `results/figs/Fig_4.png`, `results/tables/predictor_effects_equilibria.txt` | Figure 4: reproduction curve of the selected model of each stock with each environmental predictor at its lower and upper quartile |
+| 09 | `R/09_Fig4_scenarios.R` | `results/figs/Fig_4.png`, `results/tables/scenario_trajectories.txt`, `scenario_effects.txt` | Figure 4: biomass predicted from 2010 by the selected model with the observed fishing and climate, without the megadrought, with half the exploitation rate and without fishing, and the change of the biomass of the last year in each scenario with its 95% interval |
 | 10 | `R/10_model_checks.R` | `results/tables/model_checks.txt`, `implied_equilibrium.txt` | Checks of the selected model of each stock: precipitation against a linear trend, autocorrelation of the residuals and equilibrium biomass without fishing in each year |
 | Python | `python/fig1_map.py` | `results/figs/Fig_1.png` | Figure 1 |
 

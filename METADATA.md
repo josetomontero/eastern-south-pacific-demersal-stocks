@@ -139,21 +139,37 @@ code, `Rm` the fixed maximum per capita rate of change and `role` the role of th
 or `DAICc < 2` (another model within two AICc units of the lowest AICc). A U-only model that is not
 estimable is listed with `NA` in its parameters and in `AICc`, `DAICc`, `wi`, `R2` and `RMSD`.
 
-## results/tables/predictor_effects_equilibria.txt
+## results/tables/scenario_trajectories.txt
 
-Equilibria of the reproduction curves of Figure 4 (`Fig_4.png`). One row per stock,
-environmental predictor of its selected model and level of the predictor.
+Biomass of Figure 4, panels a to c (`R/09_Fig4_scenarios.R`), in thousand t. One row per stock and
+year. Every trajectory is the median of 5000 parameter draws of the selected model, run from the
+first observed biomass (`simula3()`). The scenarios change one input from 2010 on.
 
 | Column | Description |
 |---|---|
-| `stock` | Stock code |
-| `predictor` | Environmental predictor of the selected model |
-| `effect` | Effect of the predictor in the selected model, `lateral` or `vertical` |
-| `level` | `lower quartile` or `upper quartile` of the predictor over the years of the stock |
-| `value` | Value of the predictor at that level, in its unit |
-| `equilibrium_kt` | Equilibrium biomass (R = 0) of the selected model with the predictor at that level and the other predictors, including the exploitation rate, at their means, in thousand t. `NA` when Rm plus the vertical terms is not positive and the curve has no equilibrium |
-| `observed_min_kt`, `observed_max_kt` | Lowest and highest total biomass of the years of the stock dataset, in thousand t |
-| `within_observed` | `TRUE` when the equilibrium lies within the observed biomass. Only these equilibria are drawn in the figure |
+| `stock`, `ID`, `year` | Stock code, number of the selected model and year |
+| `observed` | Observed biomass |
+| `actual` | Predicted with the observed exploitation rate and climate (the prediction of Figure 3) |
+| `no_megadrought` | Predicted with precipitation from 2010 on at its mean before 2010 |
+| `half_exploitation` | Predicted with the exploitation rate from 2010 on multiplied by 0.5 |
+| `no_fishing` | Predicted with the exploitation rate from 2010 on equal to zero |
+
+## results/tables/scenario_effects.txt
+
+Change of the biomass of the last year in each scenario (Figure 4, panels d to f), for the selected
+model and for the other models within two AICc units.
+
+| Column | Description |
+|---|---|
+| `role` | `selected` or `DAICc < 2` |
+| `stock`, `ID`, `last_year` | Stock code, number of the model and last predicted year |
+| `scenario` | `No megadrought`, `Half exploitation` or `No fishing` |
+| `biomass_kt` | Predicted biomass of the last year in the scenario (thousand t) |
+| `biomass_actual_kt` | Predicted biomass of the last year with the observed exploitation rate and climate |
+| `change_pct` | 100 × (`biomass_kt` / `biomass_actual_kt` − 1) |
+| `lower_pct`, `upper_pct` | 2.5% and 97.5% quantiles of that change over the 5000 parameter draws, computed draw by draw |
+| `U_within_observed` | `TRUE` when the exploitation rates of the scenario are not below the lowest observed in the stock |
+| `biomass_within_observed` | `TRUE` when `biomass_kt` lies within the observed biomass of the stock |
 
 ## results/tables/model_checks.txt
 
