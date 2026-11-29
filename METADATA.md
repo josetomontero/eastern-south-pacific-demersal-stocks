@@ -202,34 +202,3 @@ hold the simulations of Figure 3, in thousand t: `stock`, `ID` and `role` of the
 observed biomass (`observed`), median of the complete-trajectory prediction (`Sim2`), its 95%
 confidence interval from parameter uncertainty (`Sim2.CI.L`, `Sim2.CI.U`) and the 95% prediction
 interval with the residual error (`Sim2.PI.L`, `Sim2.PI.U`).
-
-## results/tables/exploitation_rate_no_change.txt
-
-Replacement exploitation rate (`U_rep`), the exploitation rate at which the biomass does not change, by year (`R/11_Fig5_exploitation_rate.R`,
-Figure 5). In the selected model of each stock the exploitation rate is a vertical effect with
-coefficient `b`. Setting `R_t = 0` gives `U_rep = [Rm + vertical environmental terms − exp(C + lateral
-environmental terms + X_t)] / (−b)`. The biomass grows when `U` is below `U_rep` and declines when it
-is above.
-
-| Column | Description |
-|---|---|
-| `stock`, `year` | Stock code and year |
-| `U` | Observed exploitation rate (catch / total biomass) |
-| `R` | Observed `R_t = ln(B_t+1 / B_t)` |
-| `U_rep` | Exploitation rate at which `R_t = 0`, with the biomass and the environment of the year |
-| `lower`, `upper` | 2.5% and 97.5% quantiles of `U_rep` over 5000 draws of the parameters (multivariate normal, seed 6) |
-
-## results/tables/exploitation_rate_no_change_precipitation.txt
-
-The same exploitation rate at the biomass of the last year of each stock, with the other
-environmental predictors at their mean from 2010 on, and precipitation at its mean before 2010 and
-at its mean from 2010 on. Two rows per stock.
-
-| Column | Description |
-|---|---|
-| `stock` | Stock code |
-| `precipitation_period` | `before 2010` or `2010 on` |
-| `PPT` | Mean smoothed precipitation of that period (mm) |
-| `biomass_year` | Year of the biomass used |
-| `U_rep`, `lower`, `upper` | Exploitation rate at which `R_t = 0` and its 95% interval |
-| `U_mean_last_5_years` | Mean observed exploitation rate of the last five years of the stock |
