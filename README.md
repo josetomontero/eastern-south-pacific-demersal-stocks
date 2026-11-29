@@ -62,7 +62,9 @@ Random numbers. Every step that draws random numbers sets its seed in the script
 | 11 | `R/11_Fig5_exploitation_rate.R` | `results/figs/Fig_5.png`, `results/tables/exploitation_rate_no_change.txt`, `exploitation_rate_no_change_precipitation.txt` | Figure 5: observed exploitation rate and replacement exploitation rate, at which the biomass does not change (R = 0), by year and stock, and its value with the precipitation before 2010 and from 2010 on |
 | Python | `python/fig1_map.py` | `results/figs/Fig_1.png` | Figure 1 |
 
-`run_all.R` also writes the R version and the packages of the run to `results/sessionInfo.txt`.
+`run_all.R` also writes the R version and the packages of the run to `results/sessionInfo.txt`. The
+complete run was repeated on 2026-11-29 and reproduced every file of `results/` and `data/derived/`
+without a change.
 
 The columns of every table are described in `METADATA.md`.
 
