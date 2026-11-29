@@ -1,6 +1,6 @@
 # Climate Variability and Fishing Pressure Constrain Recovery in Collapsed Eastern South Pacific Demersal Stocks
 
-Archived version: Zenodo, https://doi.org/10.5281/zenodo.24651045 (release v1.0.0).
+Archived version: Zenodo, https://doi.org/10.5281/zenodo.24652363 (release v1.0.1). All versions: https://doi.org/10.5281/zenodo.24651044.
 
 Data and code of the manuscript EAP26-0281 (*Ecological Applications*): Figures 1 to 4, Table 1 and
 the candidate models of each stock with their selection. Population-dynamics models
