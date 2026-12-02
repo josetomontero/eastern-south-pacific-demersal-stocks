@@ -218,3 +218,42 @@ hold the simulations of Figure 3, in thousand t: `stock`, `ID` and `role` of the
 observed biomass (`observed`), median of the complete-trajectory prediction (`Sim2`), its 95%
 confidence interval from parameter uncertainty (`Sim2.CI.L`, `Sim2.CI.U`) and the 95% prediction
 interval with the residual error (`Sim2.PI.L`, `Sim2.PI.U`).
+
+## data/model_templates
+
+`allComb2.txt` holds the 27 model structures of three predictors that `royama_models()` fits and
+`allComb2_sim.txt` the same terms as `simula3()` evaluates them. Column `det1` holds the lateral
+terms and `det2` the vertical terms.
+
+## data/external and figures
+
+`LME_Humboldt.gpkg` is the polygon of the Humboldt Current Large Marine Ecosystem (NOAA LME program)
+and `natural_earth_paises_10m.geojson` the Natural Earth 1:10m countries. `figures/` holds the
+silhouettes of the three species used in Figure 1.
+
+## Fishing region and cells
+
+The fishing region is the part of the Humboldt Current Large Marine Ecosystem between 41°28.6′ S and
+57° S, the limits of the fishery units of the southern demersal fishery. Sea surface temperature is
+the mean of the 77 HadISST1 cells of 1° whose centre lies inside the fishing region. Precipitation is
+the mean of the 151 land cells of 0.5° of CRU TS 4.06 whose centre lies inside Chile between 37° S
+and 57° S. Each environmental series is smoothed with a cubic smoothing spline
+(`stats::smooth.spline`) over its full record.
+
+## References
+
+Harris, I., Osborn, T. J., Jones, P., & Lister, D. (2020). Version 4 of the CRU TS monthly
+high-resolution gridded multivariate climate dataset. Scientific Data, 7, 109.
+<https://doi.org/10.1038/s41597-020-0453-3>
+
+Marshall, G. J. (2003). Trends in the Southern Annular Mode from observations and reanalyses.
+Journal of Climate, 16, 4134–4143.
+<https://doi.org/10.1175/1520-0442(2003)016%3C4134:TITSAM%3E2.0.CO;2>
+
+Rayner, N. A., Parker, D. E., Horton, E. B., Folland, C. K., Alexander, L. V., Rowell, D. P., Kent,
+E. C., & Kaplan, A. (2003). Global analyses of sea surface temperature, sea ice, and night marine
+air temperature since the late nineteenth century. Journal of Geophysical Research, 108(D14), 4407.
+<https://doi.org/10.1029/2002JD002670>
+
+Royama, T. (2021). Animal population ecology: an analytical approach. Cambridge University Press.
+<https://doi.org/10.1017/9781108951135>

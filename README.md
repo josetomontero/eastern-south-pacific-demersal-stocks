@@ -67,138 +67,31 @@ Random numbers. Every step that draws random numbers sets its seed in the script
 complete run was repeated on 2026-11-29 and reproduced every file of `results/` and `data/derived/`
 without a change.
 
-The columns of every table are described in `METADATA.md`.
-
-## Method
-
-Model. R_t = ln(B_t+1 / B_t) is the realized per capita rate of change of the total biomass and
-X_t = ln(B_t). The models have the form of equation 4.9 of Royama (2021),
-R_t = (Rm + vertical terms) − exp[(C + lateral terms) + X_t]. Rm is the maximum per capita rate of
-change, fixed at the highest observed R_t of the stock, rounded to two decimals. C = ln(c) is the
-logarithm of the intraspecific competition parameter of R_t = Rm − c exp(X_t). A predictor with a
-lateral effect acts on C and moves the reproduction curve along the X axis. A predictor with a
-vertical effect acts on Rm and moves the curve up or down. The lateral effect is inside the
-exponential, so the competition term exp(C + lateral terms) is positive for any value of the
-predictors.
-
-Predictors. The fishing variable `U` is the exploitation rate, catch / total biomass. The
-environmental predictors are the Southern Annular Mode index of winter and of spring (`SAMwi`,
-`SAMsp`), the annual precipitation of southern Chile (`PPT`), the annual mean sea surface
-temperature of the fishing region (`SST`) and the annual mean sea surface temperature of the
-Niño 3.4 region (`ENSO`). Each series is smoothed with a cubic smoothing spline
-(`stats::smooth.spline`) over its full record. The smoothing parameters and the equivalent degrees
-of freedom are in `results/tables/climate_smoothing.txt`.
-
-Candidate models. Every model holds at most three predictors, the exploitation rate and at most
-two environmental predictors, each as a lateral or as a vertical effect, which gives 153 models
-per stock. They are fitted by nonlinear least squares (`minpack.lm::nlsLM`) in two steps. First
-the model is written with standardized predictors, which is the same model, better conditioned,
-and it is fitted from 33 starting values. The fit with the lowest residual sum of squares is
-kept. Then the estimates are converted to the units of the predictors and the model is fitted
-once more from them. The script stops if the two residual sums of squares differ.
-
-Models without a finite estimate of C. In some models the residual sum of squares keeps
-decreasing as C goes to minus infinity. The fit removes the intraspecific competition, the
-least-squares estimate of C does not exist and the model has no equilibrium at the mean of its
-predictors. In the first step C, at the mean of the lateral predictors, is bounded below at the
-value that places the equilibrium at 1000 times the highest observed biomass. A model whose best
-fit ends at that bound is flagged `estimable = FALSE`. These models are listed without parameters
-and are left out of the comparison. AICc differences and Akaike weights are computed over the
-estimable models of the stock.
-
-Selection. Models within two AICc units of the lowest AICc have substantial support (Burnham &
-Anderson 2002). Among them the model with fewest parameters is taken and, with the same number of
-parameters, the one with the lowest RMSD of the simulated biomass. The models of each stock and
-the selected model are in `results/tables/candidate_models_selection.txt`.
-
-Simulation. `simula3()` gives a model the first observed biomass and predicts the rest of the
-series. Each of 5000 draws of the parameters (multivariate normal with the estimates and their
-covariance matrix) runs its own trajectory. The files `sim_*.txt` hold the median trajectory, the
-95% confidence interval from parameter uncertainty and the 95% prediction interval, which adds the
-residual error of the fit each year.
-
-RMSD. Every predicted year of the complete trajectory is compared with the observed log biomass
-of the same year, RMSD = sqrt(Σ(P − O)² / (n − 1)), with n the number of predicted years. The first
-year is the initial value given to the model and is not counted.
-
-R². The column `R2` is the squared correlation between the observed and the fitted R_t. It is a
-description of the fit and not a measure of goodness of fit of a nonlinear model.
-
-Shared code. `R/config.R` (project root, stocks, predictors, smoothing parameters),
-`R/lib/royama_models.R` (`royama_models()`, fits the model structures listed in
-`data/model_templates/`, and `royama_parts()`, gives the lateral and the vertical part of a model
-formula), `R/lib/simula_v3.R` (`simula3()`), `R/lib/fig_theme.R`.
-
-Previous form of the lateral effect. The analysis with the previous form of the lateral effect,
-R_t = Rm − (c + lateral terms) exp(X_t) + vertical terms, is kept under the git tag
-`v0-linear-lateral`.
-
-## Outputs that are not regenerated
-
-- `data/derived/SST_fishing_region_raw.txt` and `SST_cells.txt` are distributed. They are
-  regenerated only when the HadISST1 file `HadISST_sst.nc` (about 485 MB, not distributed) is placed
-  in `data/external/` or the environment variable `HADISST_NC` points to it. Source
-  <https://www.metoffice.gov.uk/hadobs/hadisst/>.
-- `data/derived/PPT_southern_Chile_raw.txt` and `PPT_cells.txt` are distributed. They are
-  regenerated only when the CRU TS 4.06 file `pr-annual-mean-timeseries_mean_1901-2021.nc` (about
-  126 MB, not distributed) is placed in `data/external/` or the environment variable `CRU_PRE_NC`
-  points to it. The file is the annual precipitation of CRU TS 4.06 as distributed by the Climate
-  Change Knowledge Portal of the World Bank.
-
 ## Data
 
-`data/fisheries/`
-- `IFOP_assessments_2020.txt`. Total biomass, spawning biomass, catch and fishing rate of the
-  statistical catch-at-age assessments of the Instituto de Fomento Pesquero (IFOP) carried out in
-  2020, by stock and year. The models use the total biomass and the catch. The fishing rates that
-  the assessments estimate (`F`, `mu`) are not used.
-- `SBW_catch_IFOP_2023.txt`. Catch of southern blue whiting, 1978-2021: Chilean landings and
-  Argentine catch south of 54° S (Table 6 of the IFOP status report of 2023). The assessment of
-  this stock is fitted to the sum of both, and the exploitation rate of this stock uses that sum.
+The methods are described in the manuscript and its Appendix S1. The files, their columns, their
+units and their sources are described in `METADATA.md`.
 
-`data/climate/`
-- `enso34.txt`. Monthly Niño 3.4 sea surface temperature from HadISST1 (1870-2021), with seasonal
-  and annual means.
-- `SAM_seasonal_Marshall.txt`. Seasonal and annual values of the station-based Southern Annular
-  Mode index of Marshall (2003), 1957-2021, British Antarctic Survey,
-  <https://legacy.bas.ac.uk/met/gjma/sam.html>.
+| Folder | Content | Source |
+|---|---|---|
+| `data/fisheries/` | Total biomass and catch of the three stocks | Stock assessments of the Instituto de Fomento Pesquero (IFOP) of 2020, and the IFOP status report of 2023 for the catch of southern blue whiting |
+| `data/climate/` | Niño 3.4 sea surface temperature and Southern Annular Mode index | HadISST1 (Rayner et al. 2003) and Marshall (2003), <https://legacy.bas.ac.uk/met/gjma/sam.html> |
+| `data/derived/` | Sea surface temperature of the fishing region, precipitation of southern Chile, smoothed predictors and the dataset of each stock | Written by the steps, from HadISST1 and CRU TS 4.06 (Harris et al. 2020) |
+| `data/external/` | Polygon of the Humboldt Current Large Marine Ecosystem and country borders | NOAA LME program and Natural Earth |
+| `data/model_templates/` | The model structures that `royama_models()` fits | Authors |
+| `figures/` | Silhouettes of the three species, used in Figure 1 | Authors |
 
-`data/external/`
-- `LME_Humboldt.gpkg`. Humboldt Current Large Marine Ecosystem polygon (NOAA LME program).
-- `natural_earth_paises_10m.geojson`. Natural Earth 1:10m countries.
+The two optional steps read files that are too large to distribute. Their outputs are distributed,
+so the rest of the run does not need them.
 
-`data/model_templates/`. The 27 model structures of three predictors that `royama_models()` fits
-(`allComb2.txt`) and the same terms as `simula3()` evaluates them (`allComb2_sim.txt`). Column
-`det1` holds the lateral terms and `det2` the vertical terms.
+- HadISST1, `HadISST_sst.nc` (about 485 MB), <https://www.metoffice.gov.uk/hadobs/hadisst/>. Place it
+  in `data/external/` or point the environment variable `HADISST_NC` to it.
+- CRU TS 4.06 annual precipitation, `pr-annual-mean-timeseries_mean_1901-2021.nc` (about 126 MB), as
+  distributed by the Climate Change Knowledge Portal of the World Bank. Place it in
+  `data/external/` or point the environment variable `CRU_PRE_NC` to it.
 
-`figures/`. Silhouettes of the three species, used in Figure 1.
-
-`data/derived/`. Files written by the steps. The fishing region is the part of the Humboldt
-Current Large Marine Ecosystem between 41°28.6′ S and 57° S, the limits of the fishery units of
-the southern demersal fishery. Sea surface temperature is the mean of the 77 HadISST1 cells of
-1° whose centre lies inside the fishing region. Precipitation is the mean of the 151 land cells of
-0.5° of CRU TS 4.06 whose centre lies inside Chile between 37° S and 57° S.
-
-## References
-
-Burnham, K. P., & Anderson, D. R. (2002). Model selection and multimodel inference: a practical
-information-theoretic approach (2nd ed.). Springer. <https://doi.org/10.1007/b97636>
-
-Harris, I., Osborn, T. J., Jones, P., & Lister, D. (2020). Version 4 of the CRU TS monthly
-high-resolution gridded multivariate climate dataset. Scientific Data, 7, 109.
-<https://doi.org/10.1038/s41597-020-0453-3>
-
-Marshall, G. J. (2003). Trends in the Southern Annular Mode from observations and reanalyses.
-Journal of Climate, 16, 4134–4143.
-<https://doi.org/10.1175/1520-0442(2003)016%3C4134:TITSAM%3E2.0.CO;2>
-
-Rayner, N. A., Parker, D. E., Horton, E. B., Folland, C. K., Alexander, L. V., Rowell, D. P., Kent,
-E. C., & Kaplan, A. (2003). Global analyses of sea surface temperature, sea ice, and night marine
-air temperature since the late nineteenth century. Journal of Geophysical Research, 108(D14), 4407.
-<https://doi.org/10.1029/2002JD002670>
-
-Royama, T. (2021). Animal population ecology: an analytical approach. Cambridge University Press.
-<https://doi.org/10.1017/9781108951135>
+The analysis with the previous form of the lateral effect is kept under the git tag
+`v0-linear-lateral`.
 
 ## License
 
