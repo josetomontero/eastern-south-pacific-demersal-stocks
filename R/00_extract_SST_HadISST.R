@@ -1,5 +1,5 @@
 # Annual mean sea surface temperature of the fishing region from HadISST1 (Rayner et al. 2003),
-# 1930-2021. Mean of the monthly fields of each year, over the 1 degree cells whose centre lies
+# 1930-2021. Mean of the monthly fields of each year, over the 1 degree cells whose center lies
 # inside the fishing-region polygon (00_study_area_polygons.R).
 # Input : HadISST_sst.nc (not in the repository, about 485 MB).
 #         Download: https://www.metoffice.gov.uk/hadobs/hadisst/
@@ -7,7 +7,7 @@
 # Output: data/derived/SST_fishing_region_raw.txt
 #           year, SST (C, cells inside the polygon), n_cells,
 #           SST_box (C, rectangular box 77-69 W, 57-41 S; kept for comparison, not used in the models)
-#         data/derived/SST_cells.txt (centre of each cell of the polygon)
+#         data/derived/SST_cells.txt (center of each cell of the polygon)
 if (!exists("PROJ")) source(file.path(rprojroot::find_root(rprojroot::has_file("R/config.R")), "R", "config.R"))
 suppressPackageStartupMessages({ library(terra); library(sf) }); sf_use_s2(FALSE)
 
@@ -24,7 +24,7 @@ crp <- clamp(crp, lower = -50, values = FALSE)              # HadISST codes land
 cells <- as.data.frame(crp[[1]], xy = TRUE, cells = TRUE, na.rm = TRUE)[, c("cell", "x", "y")]
 pts <- st_as_sf(cells, coords = c("x", "y"), crs = 4326)
 inside <- lengths(suppressMessages(st_intersects(pts, reg))) > 0
-cat("HadISST sea cells with centre inside the fishing region:", sum(inside), "\n")
+cat("HadISST sea cells with center inside the fishing region:", sum(inside), "\n")
 v <- values(crp)[cells$cell[inside], , drop = FALSE]         # cells x months
 stopifnot(!anyNA(v))
 monthly <- colMeans(v)

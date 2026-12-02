@@ -1,5 +1,5 @@
 # Figure of the appendix: precipitation of southern Chile.
-# Left: land cells of CRU TS 4.06 in the box 80-69 W, 37-57 S. Filled cells have their centre
+# Left: land cells of CRU TS 4.06 in the box 80-69 W, 37-57 S. Filled cells have their center
 #   inside Chile and are the ones averaged. Open cells are not used.
 # Right: annual precipitation (mean of the filled cells) and the smoothed series used in the models.
 # Output: results/figs/PPT_southern_Chile.png

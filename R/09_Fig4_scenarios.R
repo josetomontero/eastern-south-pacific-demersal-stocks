@@ -35,7 +35,7 @@ BLUE <- "#2a78d6"; GREEN <- "#1baf7a"
 COLS <- setNames(c(PRED_COL, BLUE, GREEN, GREEN), LEV); LTY <- setNames(c("solid", "solid", "42", "solid"), LEV); LWD <- setNames(c(0.9, 0.7, 0.7, 0.7), LEV)
 XLIM <- c(1976, 2021.5); PT_IN <- 2.0; PT_STROKE <- 0.35                    # as in Figure 3
 letter <- function(l) annotate("text", x = -Inf, y = Inf, label = paste0(l, ")"), hjust = -0.7, vjust = 1.5, size = 3.4, fontface = "plain")
-ylab_centre <- function(i) theme(axis.title.y = element_text(colour = if (i == 2) "black" else "transparent"))
+ylab_center <- function(i) theme(axis.title.y = element_text(colour = if (i == 2) "black" else "transparent"))
 fy <- function(lim, f) lim[1] + f * diff(lim)
 
 # Scenarios of one fitted model. Returns the median trajectories and the change of the last year.
@@ -94,7 +94,7 @@ for (i in seq_along(STOCKS)) {
     scale_x_continuous(breaks = seq(1980, 2020, 10)) + coord_cartesian(xlim = XLIM, ylim = ylim, expand = FALSE, clip = "off") +
     guides(shape = guide_legend(order = 1, override.aes = list(size = 2.2)), colour = guide_legend(order = 2, nrow = 2, byrow = TRUE),
            linetype = guide_legend(order = 2, nrow = 2, byrow = TRUE), linewidth = guide_legend(order = 2, nrow = 2, byrow = TRUE)) +
-    labs(x = if (i == length(STOCKS)) "Year" else NULL, y = "Biomass (thousand tons)") + theme_pub() + ylab_centre(i)
+    labs(x = if (i == length(STOCKS)) "Year" else NULL, y = "Biomass (thousand tons)") + theme_pub() + ylab_center(i)
 
   e <- sel$eff; e$sc <- factor(e$scenario, levels = rev(SC)); e$ratio <- 1 + e$change_pct / 100; e$lo <- 1 + e$lower_pct / 100; e$hi <- 1 + e$upper_pct / 100
   e$col <- c(BLUE, GREEN, GREEN); e$fillc <- c(BLUE, "white", GREEN); e$lab <- sub("-", "−", sprintf("%+.0f%%", e$change_pct))

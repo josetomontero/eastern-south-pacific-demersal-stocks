@@ -1,5 +1,5 @@
 # Annual precipitation of southern Chile from CRU TS 4.06 (Harris et al. 2020), 1901-2021.
-# Mean of the 0.5 degree land cells whose centre lies inside Chile between 37 S and 57 S.
+# Mean of the 0.5 degree land cells whose center lies inside Chile between 37 S and 57 S.
 # Input : pr-annual-mean-timeseries_mean_1901-2021.nc (CRU TS 4.06 annual precipitation as
 #         distributed by the World Bank Climate Change Knowledge Portal; not in the repository,
 #         about 126 MB). Set its location in R/config.R (CRU_PRE_NC) or the env var CRU_PRE_NC.
@@ -7,7 +7,7 @@
 #           year, PPT (mm, cells inside Chile), n_cells,
 #           PPT_box (mm, every land cell of the box 80-69 W, 37-57 S, which includes Argentina;
 #           kept for comparison, it is not used in the models)
-#         data/derived/PPT_cells.txt (centre of each cell and whether it is used)
+#         data/derived/PPT_cells.txt (center of each cell and whether it is used)
 if (!exists("PROJ")) source(file.path(rprojroot::find_root(rprojroot::has_file("R/config.R")), "R", "config.R"))
 suppressPackageStartupMessages({ library(terra); library(sf) }); sf_use_s2(FALSE)
 

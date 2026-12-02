@@ -66,22 +66,22 @@ next).
 | Column | Description | Unit |
 |---|---|---|
 | `year` | Year (1930-2021) | |
-| `SST` | Annual mean sea surface temperature of the HadISST1 cells whose centre lies inside the fishing region | °C |
+| `SST` | Annual mean sea surface temperature of the HadISST1 cells whose center lies inside the fishing region | °C |
 | `n_cells` | Number of cells | |
 | `SST_box` | Annual mean over the box 77-69° W, 57-41° S. Not used in the models | °C |
 
-`SST_cells.txt` holds the centre of each cell (`lon`, `lat`, decimal degrees).
+`SST_cells.txt` holds the center of each cell (`lon`, `lat`, decimal degrees).
 
 ## data/derived/PPT_southern_Chile_raw.txt, PPT_cells.txt
 
 | Column | Description | Unit |
 |---|---|---|
 | `year` | Year (1901-2021) | |
-| `PPT` | Annual precipitation, mean of the CRU TS 4.06 land cells whose centre lies inside Chile between 37° S and 57° S | mm |
+| `PPT` | Annual precipitation, mean of the CRU TS 4.06 land cells whose center lies inside Chile between 37° S and 57° S | mm |
 | `n_cells` | Number of cells | |
 | `PPT_box` | Mean of every land cell of the box 80-69° W, 37-57° S, which includes Argentina. Not used in the models | mm |
 
-`PPT_cells.txt` holds the centre of each land cell of the box (`lon`, `lat`) and whether it lies
+`PPT_cells.txt` holds the center of each land cell of the box (`lon`, `lat`) and whether it lies
 inside Chile (`in_chile`).
 
 ## data/derived/climate_smoothed.txt
@@ -235,8 +235,8 @@ silhouettes of the three species used in Figure 1.
 
 The fishing region is the part of the Humboldt Current Large Marine Ecosystem between 41°28.6′ S and
 57° S, the limits of the fishery units of the southern demersal fishery. Sea surface temperature is
-the mean of the 77 HadISST1 cells of 1° whose centre lies inside the fishing region. Precipitation is
-the mean of the 151 land cells of 0.5° of CRU TS 4.06 whose centre lies inside Chile between 37° S
+the mean of the 77 HadISST1 cells of 1° whose center lies inside the fishing region. Precipitation is
+the mean of the 151 land cells of 0.5° of CRU TS 4.06 whose center lies inside Chile between 37° S
 and 57° S. Each environmental series is smoothed with a cubic smoothing spline
 (`stats::smooth.spline`) over its full record.
 
